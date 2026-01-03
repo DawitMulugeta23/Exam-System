@@ -1,0 +1,302 @@
+/* student-dashboard.css - Modern Clean Dashboard */
+
+/* ===== ROOT & GLOBAL STYLES ===== */
+.root {
+    -fx-font-family: "Segoe UI", "Roboto", sans-serif;
+    -fx-background-color: #f8fafc;
+}
+
+/* ===== TOP HEADER ===== */
+.top VBox {
+    -fx-background-color: linear-gradient(to right, #4f46e5, #7c3aed);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0.5, 0, 2);
+    -fx-padding: 0;
+}
+
+.top HBox {
+    -fx-padding: 15 25;
+    -fx-background-color: transparent;
+}
+
+.top Label {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+}
+
+#lblWelcome {
+    -fx-text-fill: rgba(255, 255, 255, 0.9);
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+#btnLogout {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-padding: 8 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-transition: all 0.2s ease;
+}
+
+#btnLogout:hover {
+    -fx-background-color: #dc2626;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.3), 8, 0.5, 0, 2);
+}
+
+/* ===== TAB PANE STYLING ===== */
+.tab-pane {
+    -fx-background-color: transparent;
+    -fx-tab-min-height: 48px;
+}
+
+.tab-pane .tab-header-area {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.tab-pane .tab-header-background {
+    -fx-background-color: white;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6 6 0 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0 24px;
+    -fx-cursor: hand;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: #f3f4f6;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: #4f46e5;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+}
+
+.tab-pane .tab:hover .tab-label {
+    -fx-text-fill: #374151;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #4f46e5;
+}
+
+/* ===== TAB CONTENT ===== */
+.tab-pane .tab-content-area {
+    -fx-background-color: #f8fafc;
+    -fx-padding: 0;
+}
+
+/* ===== TAB CONTENT AREAS ===== */
+.v-box {
+    -fx-background-color: transparent;
+    -fx-padding: 24px;
+    -fx-spacing: 16px;
+}
+
+.v-box > .label {
+    -fx-text-fill: #111827;
+    -fx-font-size: 20px;
+    -fx-font-weight: 700;
+}
+
+/* ===== BUTTONS ===== */
+.button {
+    -fx-background-color: #4f46e5;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 8 16px;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-transition: all 0.2s ease;
+}
+
+.button:hover {
+    -fx-background-color: #4338ca;
+    -fx-effect: dropshadow(gaussian, rgba(79, 70, 229, 0.2), 8, 0.5, 0, 2);
+}
+
+.button:pressed {
+    -fx-background-color: #3730a3;
+}
+
+/* Refresh button */
+.button[text="🔄 Refresh"] {
+    -fx-background-color: #3b82f6;
+    -fx-pref-width: 100px;
+}
+
+.button[text="🔄 Refresh"]:hover {
+    -fx-background-color: #2563eb;
+}
+
+/* Download Certificate button */
+#btnDownloadAllCertificates {
+    -fx-background-color: #008040;
+    -fx-font-weight: 600;
+    -fx-pref-width: 220px;
+}
+
+#btnDownloadAllCertificates:hover {
+    -fx-background-color: #8080ff;
+    
+}
+
+/* ===== TABLE VIEW STYLING ===== */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 4, 0.5, 0, 2);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f9fafb;
+    -fx-background-radius: 8 8 0 0;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-text-fill: #374151;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 12px 16px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.table-view .column-header:last-child {
+    -fx-border-width: 0;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #374151;
+    -fx-font-size: 13px;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #f9fafb;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #f3f4f6;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #e0e7ff;
+    -fx-text-fill: #4f46e5;
+}
+
+.table-view .table-cell {
+    -fx-border-color: transparent;
+    -fx-padding: 12px 16px;
+    -fx-alignment: center-left;
+}
+
+/* Action column cells */
+.table-cell:last-child {
+    -fx-alignment: center;
+}
+
+/* ===== ACTION BUTTONS IN TABLE ===== */
+.table-view .button {
+    -fx-background-color: #10b981;
+    -fx-font-size: 12px;
+    -fx-padding: 6px 12px;
+    -fx-background-radius: 4;
+    -fx-min-width: 70px;
+}
+
+.table-view .button:hover {
+    -fx-background-color: #059669;
+}
+
+/* ===== STATUS COLORS ===== */
+.status-passed {
+    -fx-text-fill: #10b981 !important;
+    -fx-font-weight: 600;
+}
+
+.status-failed {
+    -fx-text-fill: #ef4444 !important;
+    -fx-font-weight: 600;
+}
+
+.status-pending {
+    -fx-text-fill: #f59e0b !important;
+    -fx-font-weight: 600;
+}
+
+/* ===== BOTTOM FOOTER ===== */
+.bottom HBox {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 16px;
+}
+
+.bottom Label {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 12px;
+    -fx-font-weight: 400;
+}
+
+/* ===== TOOLTIP STYLING ===== */
+.tooltip {
+    -fx-background-color: #374151;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: 400;
+    -fx-background-radius: 4;
+    -fx-padding: 8px 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0.5, 0, 2);
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #f3f4f6;
+    -fx-background-radius: 2;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #d1d5db;
+    -fx-background-radius: 2;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #9ca3af;
+}
+
+/* ===== GLASS EFFECTS ===== */
+.glass-pane {
+    -fx-background-color: rgba(255, 255, 255, 0.9);
+    -fx-background-radius: 12;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 20, 0.5, 0, 0);
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+
+<VBox alignment="CENTER" spacing="20" style="-fx-padding: 50; -fx-background-color: linear-gradient(to top, #576780, #576780);" stylesheets="@Login.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.elearning.LoginController">
+    
+    <Label style="-fx-font-size: 28px; -fx-font-weight: bold;" text="Online Quiz System for Computing collage" textFill="#1b1a1a" />
+    
+    <VBox spacing="15" style="-fx-padding: 30; -fx-background-radius: 15; -fx-border-radius: 10; -fx-background-color: linear-gradient(to right, #576780, #5C7880);">
+        <Label alignment="CENTER" prefHeight="24.0" prefWidth="254.0" style="-fx-font-size: 20px;" text="Login" />
+        
+        <TextField fx:id="txtUsername" promptText="Username">
+         <effect>
+            <DropShadow height="18.66" radius="7.66" spread="0.77" width="13.98">
+               <color>
+                  <Color red="0.46409356594085693" green="0.5304639339447021" blue="0.6736842393875122" />
+               </color>
+            </DropShadow>
+         </effect></TextField>
+        <PasswordField fx:id="txtPassword" promptText="Password">
+         <effect>
+            <DropShadow height="18.66" radius="8.83" spread="0.76" width="18.66">
+               <color>
+                  <Color red="0.4939571022987366" green="0.5506302714347839" blue="0.7368420958518982" />
+               </color>
+            </DropShadow>
+         </effect></PasswordField>
+        
+        <Button fx:id="btnLogin" alignment="CENTER" contentDisplay="BOTTOM" prefHeight="50.0" prefWidth="164.0" text="Login">
+         <effect>
+            <DropShadow height="35.04" radius="14.68" spread="0.31" width="25.68">
+               <color>
+                  <Color red="0.10119003945163727" green="0.5105000708175659" blue="0.9209900166893005" opacity="0.30000001192092896" />
+               </color>
+            </DropShadow>
+         </effect></Button>
+        
+        <Label fx:id="lblMessage" style="-fx-text-fill: red;" />
+    </VBox>
+</VBox>

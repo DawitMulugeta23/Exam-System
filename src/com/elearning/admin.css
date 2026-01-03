@@ -1,0 +1,153 @@
+/* =============================================================================
+   GLOBAL THEME & ROOT
+   theme: Dark Sci-Fi / Cyberpunk
+   ============================================================================= */
+.root {
+    /* Deep space background with a subtle gradient */
+    -fx-background-color: linear-gradient(to bottom right, #0f0c29, #302b63, #24243e);
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    -fx-text-fill: #e0e6ed;
+}
+
+/* =============================================================================
+   TOP HEADER (Command Bar)
+   ============================================================================= */
+/* Target the top VBox specifically if possible, or use the hierarchy */
+.border-pane > .top > .vbox {
+    /* Glassmorphism effect */
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-width: 0 0 1 0; /* Bottom border only */
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 240, 255, 0.2), 10, 0, 0, 5);
+}
+
+/* The "Admin Dashboard" Title */
+.label {
+    -fx-text-fill: #ffffff;
+}
+
+/* Header Title Specifics */
+.border-pane > .top .label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    /* Neon Cyan Text Effect */
+    -fx-effect: dropshadow(gaussian, rgba(0, 240, 255, 0.8), 10, 0.5, 0, 0);
+    -fx-text-fill: #00f0ff; 
+}
+
+/* Welcome Label */
+#lblWelcome {
+    -fx-font-size: 14px;
+    -fx-text-fill: #a0aab5;
+    -fx-font-style: italic;
+    -fx-effect: none; /* No glow for description text */
+}
+
+/* =============================================================================
+   SIDEBAR (Navigation Deck)
+   ============================================================================= */
+.border-pane > .left > .vbox {
+    /* Darker side panel with transparency */
+    -fx-background-color: rgba(0, 0, 0, 0.6);
+    -fx-border-color: rgba(0, 240, 255, 0.1);
+    -fx-border-width: 0 1 0 0; /* Right border only */
+}
+
+/* The "Navigation" Header Label */
+.border-pane > .left > .vbox > .label {
+    -fx-background-color: linear-gradient(to right, #bc13fe, #00f0ff);
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-font-weight: bold;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(188, 19, 254, 0.4), 10, 0, 0, 0);
+}
+
+/* =============================================================================
+   NAVIGATION BUTTONS
+   ============================================================================= */
+.button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cfd8dc;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-border-width: 0 0 0 3; /* Left border indicator */
+    -fx-border-color: transparent;
+    -fx-transition: all 0.3s;
+}
+
+/* Hover state for buttons - The "Activation" feel */
+.button:hover {
+    -fx-background-color: rgba(0, 240, 255, 0.1);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #00f0ff; /* Neon Cyan indicator on left */
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 240, 255, 0.4), 5, 0, 0, 0);
+}
+
+/* Pressed state */
+.button:pressed {
+    -fx-background-color: rgba(0, 240, 255, 0.2);
+    -fx-border-color: #bc13fe; /* Changes to Purple on click */
+}
+
+/* =============================================================================
+   LOGOUT BUTTON (Special Styling)
+   ============================================================================= */
+#btnLogout {
+    -fx-background-color: rgba(231, 76, 60, 0.1);
+    -fx-text-fill: #ff6b6b;
+    -fx-border-color: #ff6b6b;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-alignment: CENTER;
+}
+
+#btnLogout:hover {
+    -fx-background-color: #ff6b6b;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(255, 107, 107, 0.8), 15, 0.5, 0, 0);
+}
+
+/* =============================================================================
+   CENTER CONTENT AREA (Holographic Screen)
+   ============================================================================= */
+#contentArea {
+    /* A subtle screen-like background */
+    -fx-background-color: rgba(255, 255, 255, 0.02);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-radius: 10;
+   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 0);
+    -fx-margin: 10;
+}
+
+/* =============================================================================
+   STATS & FOOTER
+   ============================================================================= */
+/* Quick Stats Labels */
+.separator {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Number Values in Stats */
+#lblTotalUsers, #lblActiveExams {
+    -fx-font-family: "Consolas", "Monospaced", monospace; /* Digital look */
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(46, 204, 113, 0.6), 5, 0.5, 0, 0);
+}
+
+#lblTotalUsers { -fx-text-fill: #3498db; } /* Blue */
+#lblActiveExams { -fx-text-fill: #2ecc71; } /* Green */
+
+/* Bottom Footer */
+.border-pane > .bottom > .hbox {
+    -fx-background-color: #1a1d21;
+    -fx-border-color: rgba(255, 255, 255, 0.05);
+    -fx-border-width: 1 0 0 0;
+}
+
+#lblLastUpdated {
+    -fx-text-fill: #e67e22;
+}

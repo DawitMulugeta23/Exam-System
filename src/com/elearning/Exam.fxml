@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+
+<BorderPane prefHeight="700.0" prefWidth="900.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.elearning.ExamController">
+    
+    <top>
+        <VBox style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <HBox alignment="CENTER" spacing="30">
+                <Label fx:id="lblExamTitle" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" />
+                <HBox alignment="CENTER" spacing="10">
+                    <Label style="-fx-text-fill: white; -fx-font-size: 14px;" text="Time Remaining:" textFill="#ea1818" />
+                    <Label fx:id="lblTimer" style="-fx-text-fill: #f1c40f; -fx-font-size: 24px; -fx-font-weight: bold;" />
+                </HBox>
+                <Label fx:id="lblQuestionCount" style="-fx-text-fill: white; -fx-font-size: 14px;" />
+            </HBox>
+            <ProgressBar fx:id="progressBar" prefHeight="18.0" prefWidth="880.0" progress="0">
+            <effect>
+               <DropShadow height="32.7" radius="16.435000000000002" spread="0.1" width="35.04">
+                  <color>
+                     <Color red="0.8473820686340332" green="0.9578947424888611" blue="0.010643274523317814" />
+                  </color>
+               </DropShadow>
+            </effect></ProgressBar>
+            <Label alignment="CENTER" prefHeight="35.0" prefWidth="883.0" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 5;" text="Good luck!" textFill="#08c114" />
+        </VBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox fx:id="questionsContainer" style="-fx-padding: 20; -fx-spacing: 20;" />
+        </ScrollPane>
+    </center>
+    
+    <bottom>
+        <HBox alignment="CENTER" spacing="20" style="-fx-padding: 15; -fx-background-color: #ecf0f1;">
+        
+            
+            <Button fx:id="btnPrevious" onAction="#handlePreviousQuestion" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;" text="◀ Previous">
+            
+            <effect>
+               <DropShadow spread="0.23" />
+            </effect></Button>
+            
+            <Button fx:id="btnMarkForReview" onAction="#handleMarkForReview" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;" text="Mark for Review">
+            <effect>
+               <DropShadow spread="0.13" />
+            </effect></Button>
+            
+            <Button fx:id="btnNext" onAction="#handleNextQuestion" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;" text="Next ▶">
+            <effect>
+               <DropShadow spread="0.17" />
+            </effect></Button>
+            
+            <Button fx:id="btnSubmitExam" onAction="#handleSubmitExam" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 30; -fx-font-size: 14px;" text="🚨 Submit Exam">
+            <effect>
+               <DropShadow spread="0.21" />
+            </effect></Button>
+        </HBox>
+    </bottom>
+</BorderPane>

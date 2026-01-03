@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="600.0" prefWidth="658.0" spacing="20" style="-fx-padding: 20; -fx-background-color: #f5f7fa;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.elearning.EnhancedResultsController">
+    
+    
+    <HBox alignment="CENTER" spacing="20">
+        <Label fx:id="lblExamTitle" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Exam Results" />
+        <Label fx:id="lblStatus" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Status" />
+    </HBox>
+    
+    <HBox alignment="CENTER" spacing="15">
+        <Button fx:id="btnDownloadCertificate" onAction="#handleDownloadCertificate" prefHeight="26.0" prefWidth="142.0" style="-fx-background-color: #2ecc71; -fx-text-fill: white;" text="📜 Download Certificate">
+            <effect><DropShadow spread="0.29" /></effect>
+        </Button>
+        <Button fx:id="btnViewAnswers" onAction="#handleViewAnswers" prefHeight="26.0" prefWidth="130.0" style="-fx-background-color: #3498db; -fx-text-fill: white;" text="📝 View Answers">
+            <effect><DropShadow spread="0.29" /></effect>
+        </Button>
+        <Button fx:id="btnBackToDashboard" onAction="#handleBackToDashboard" prefHeight="26.0" prefWidth="145.0" style="-fx-background-color: #34495e; -fx-text-fill: white;" text="🏠 Back to Dashboard">
+            <effect><DropShadow spread="0.57" /></effect>
+        </Button>
+    </HBox>
+    
+    <Separator />
+    
+    <GridPane hgap="20" vgap="15">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="25" />
+            <ColumnConstraints percentWidth="25" />
+            <ColumnConstraints percentWidth="25" />
+            <ColumnConstraints percentWidth="25" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
+        
+        <Label style="-fx-font-weight: bold;" text="Score:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <Label fx:id="lblScore" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        
+        <Label style="-fx-font-weight: bold;" text="Percentage:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <Label fx:id="lblPercentage" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="0%" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        
+        <Label style="-fx-font-weight: bold;" text="Class Rank:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <Label fx:id="lblRank" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="0/0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        
+        <Label style="-fx-font-weight: bold;" text="Time Taken:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <Label fx:id="lblTimeTaken" style="-fx-font-size: 18px;" text="0:00" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+        
+        <Label style="-fx-font-weight: bold;" text="Time per Question:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <Label fx:id="lblTimePerQuestion" style="-fx-font-size: 18px;" text="0 sec" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+    </GridPane>
+    
+    <VBox spacing="10">
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Performance Summary" />
+        <HBox alignment="CENTER" spacing="30">
+            <VBox alignment="CENTER" spacing="5">
+                <Label style="-fx-text-fill: #27ae60;" text="Correct Answers" />
+                <Label fx:id="lblCorrectAnswers" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="0" />
+            </VBox>
+            <VBox alignment="CENTER" spacing="5">
+                <Label style="-fx-text-fill: #e74c3c;" text="Wrong Answers" />
+                <Label fx:id="lblWrongAnswers" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="0" />
+            </VBox>
+            <VBox alignment="CENTER" spacing="5">
+                <Label style="-fx-text-fill: #f39c12;" text="Skipped" />
+                <Label fx:id="lblSkippedQuestions" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="0" />
+            </VBox>
+        </HBox>
+    </VBox>
+    
+</VBox>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?>
+
+<!-- ADD xmlns:fx="http://javafx.com/fxml" -->
+<VBox xmlns="http://javafx.com/javafx" 
+      xmlns:fx="http://javafx.com/fxml" 
+      spacing="20" style="-fx-padding: 30; -fx-background-color: white;" 
+      prefWidth="400" prefHeight="450">
+    
+    <Label text="Generate System Reports" 
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+    <Separator />
+    
+    <VBox spacing="15">
+        <CheckBox fx:id="chkUserReport" text="📋 User Activity Report" />
+        <CheckBox fx:id="chkExamReport" text="📝 Exam Performance Report" />
+        <CheckBox fx:id="chkSystemReport" text="⚙️ System Usage Report" />
+        <CheckBox fx:id="chkFinancialReport" text="💰 Financial Report (if applicable)" />
+        
+        <Label text="Date Range:" />
+        <DatePicker fx:id="dpReportStartDate" promptText="Start Date" />
+        <DatePicker fx:id="dpReportEndDate" promptText="End Date" />
+        
+        <Label text="Output Format:" />
+        <ComboBox fx:id="cmbReportFormat">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="PDF" />
+                    <String fx:value="Excel" />
+                    <String fx:value="CSV" />
+                    <String fx:value="HTML" />
+                </FXCollections>
+            </items>
+        </ComboBox>
+    </VBox>
+    
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Cancel" onAction="#closeReportDialog" 
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white;" />
+        <Button text="Generate Report" onAction="#generateReportFromDialog" 
+                style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold;" />
+    </HBox>
+    
+</VBox>

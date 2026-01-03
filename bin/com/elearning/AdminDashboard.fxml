@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="800.0" prefWidth="1200.0" stylesheets="@admin.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.elearning.AdminDashboardController">
+    
+    <top>
+        <VBox style="-fx-background-color: linear-gradient(to right, #afce50, #04c0db);">
+            <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-padding: 15;">
+                <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="👑 Admin Dashboard">
+               <textFill>
+                  <LinearGradient endX="1.0" endY="1.0" startX="0.041666668416424246">
+                     <stops>
+                        <Stop>
+                        
+                           <color>
+                              <Color red="0.03391812741756439" green="0.798206627368927" blue="0.9157894849777222" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.1962469071149826" green="0.1859259307384491" blue="0.20000000298023224" opacity="0.949999988079071" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </LinearGradient>
+               </textFill></Label>
+              <Label fx:id="lblWelcome" style="-fx-text-fill: white; -fx-font-size: 16px;" HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnLogout" onAction="#handleLogout" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 6.8;" text="🚪 Logout" textFill="#2606f2">
+               <effect>
+                  <DropShadow height="18.66" radius="8.8325" spread="0.52" width="18.67">
+                     <color>
+                        <Color red="0.3665107190608978" green="0.6920585036277771" blue="0.8315789699554443" />
+                     </color>
+                  </DropShadow>
+               </effect></Button>
+	           <Button mnemonicParsing="false" onAction="#handleResetCredentials" 
+			        style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15; -fx-background-radius: 6.8;" 
+			        text="🔑 Reset Credentials">
+			   <effect>
+			      <DropShadow spread="0.06">
+			         <color>
+			            <Color red="0.12888889014720917" green="0.8370994329452515" blue="0.9157894849777222" />
+			         </color>
+			      </DropShadow>
+			   </effect>
+			   <font>
+			      <Font name="System Bold" size="11.0" />
+			   </font>
+				</Button>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-radius: 8;">
+         <effect>
+            <DropShadow height="0.0" radius="4.75">
+               <color>
+                  <Color red="0.4242105185985565" green="0.8125263452529907" blue="0.9789473414421082" />
+               </color>
+            </DropShadow>
+         </effect></StackPane>
+    </center>
+    
+    <left>
+        <VBox spacing="0" style="-fx-background-color: #34093e; -fx-min-width: 200;">
+            <Label alignment="CENTER" prefHeight="56.0" prefWidth="198.0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 15; -fx-background-color: #2c3e50; -fx-background-radius: 8;" text="Navigation">
+            <textFill>
+               <LinearGradient endX="1.0" endY="1.0">
+                  <stops>
+                     <Stop>
+                        <color>
+                           <Color red="0.8299999833106995" green="0.08299999684095383" blue="0.08299999684095383" opacity="0.6707597970962524" />
+                        </color>
+                     </Stop>
+                     <Stop offset="1.0">
+                        <color>
+                           <Color red="0.07829999923706055" green="0.8700000047683716" blue="0.5724093317985535" opacity="0.7799999713897705" />
+                        </color>
+                     </Stop>
+                  </stops>
+               </LinearGradient>
+            </textFill>
+            <effect>
+               <DropShadow height="25.68" radius="11.17">
+                  <color>
+                     <Color red="0.49286550283432007" green="0.795290470123291" blue="0.9052631855010986" />
+                  </color>
+               </DropShadow>
+            </effect>
+            <font>
+               <Font name="Times New Roman Bold" size="19.0" />
+            </font></Label>
+            
+            <VBox spacing="5" style="-fx-padding: 10;">
+                <Button onAction="#loadDashboard" style="-fx-background-color: transparent; -fx-text-fill: white;                                 -fx-font-size: 14px; -fx-text-alignment: left; -fx-padding: 10 15;                                -fx-cursor: hand;" text="📊 Dashboard" HBox.hgrow="ALWAYS" />
+                
+                <Button onAction="#loadUserManagement" style="-fx-background-color: transparent; -fx-text-fill: white;                                 -fx-font-size: 14px; -fx-text-alignment: left; -fx-padding: 10 15;                                -fx-cursor: hand;" text="👥 User Management" />
+                
+                <Button onAction="#loadExamManagement" style="-fx-background-color: transparent; -fx-text-fill: white;                                 -fx-font-size: 14px; -fx-text-alignment: left; -fx-padding: 10 15;                                -fx-cursor: hand;" text="📝 Exam Management" />
+                
+                <Button onAction="#loadSystemStatistics" style="-fx-background-color: transparent; -fx-text-fill: white;                                 -fx-font-size: 14px; -fx-text-alignment: left; -fx-padding: 10 15;                                -fx-cursor: hand;" text="📈 System Statistics" />
+                
+                <Button onAction="#handleGenerateReports" style="-fx-background-color: transparent; -fx-text-fill: white;                                 -fx-font-size: 14px; -fx-text-alignment: left; -fx-padding: 10 15;                                -fx-cursor: hand;" text="📊 Reports" />
+            </VBox>
+            
+            <Separator style="-fx-background-color: #2c3e50;" />
+            
+            <VBox spacing="5" style="-fx-padding: 10;">
+                <Label style="-fx-text-fill: #bdc3c7; -fx-font-size: 12px; -fx-font-weight: bold;" text="Quick Stats" />
+                
+                <HBox spacing="5">
+                    <Label prefHeight="18.0" prefWidth="42.0" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;" text="Users:" />
+                    <Label fx:id="lblTotalUsers" style="-fx-text-fill: #3498db; -fx-font-size: 12px; -fx-font-weight: bold;" text="0" />
+                </HBox>
+                
+                <HBox spacing="5">
+                    <Label style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;" text="Exams:" />
+                    <Label fx:id="lblActiveExams" style="-fx-text-fill: #2ecc71; -fx-font-size: 12px; -fx-font-weight: bold;" text="0" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </left>
+    
+    <bottom>
+        <HBox alignment="CENTER" style="-fx-background-color: #ecf0f1; -fx-padding: 10;">
+            <Label prefHeight="15.0" prefWidth="528.0" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" text="© 2018 EC, All Right Reserved for DBU CS Student E-Learning Quiz System- Admin Dashboard">
+            <font>
+               <Font name="Times New Roman Bold" size="19.0" />
+            </font></Label>
+            <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" text="Last Updated: " />
+            <Label fx:id="lblLastUpdated" style="-fx-text-fill: #3498db; -fx-font-size: 12px; -fx-font-weight: bold;" text="" />
+        </HBox>
+    </bottom>
+</BorderPane>

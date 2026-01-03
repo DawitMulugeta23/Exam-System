@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="800.0" prefWidth="1200.0" stylesheets="@../css/style.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="com.elearning.AdminDashboardController">
+    
+    <top>
+        <VBox style="-fx-background-color: linear-gradient(to right, #2c3e50, #3498db);">
+            <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-padding: 15;">
+                <Label style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;" text="👑 Admin Dashboard" />
+                <Label fx:id="lblWelcome" style="-fx-text-fill: white; -fx-font-size: 16px;" HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnLogout" onAction="#handleLogout" style="-fx-background-color: #e74c3c; -fx-text-fill: white;                                 -fx-font-weight: bold; -fx-padding: 8 20;" text="🚪 Logout" />
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <StackPane fx:id="contentArea" />
+    </center>
+    
+    <left>
+        <VBox spacing="0" style="-fx-background-color: #34495e; -fx-min-width: 200;">
+            <Label style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;                            -fx-padding: 15; -fx-background-color: #2c3e50;" text="Navigation" />
+            
+            <VBox spacing="5" style="-fx-padding: 10;">
+                <Button onAction="#loadDashboard" style="-fx-background-color: transparent; -fx-text-fill: white;                                 -fx-font-size: 14px; -fx-text-alignment: left; -fx-padding: 10 15;                                -fx-cursor: hand;" text="📊 Dashboard" HBox.hgrow="ALWAYS" />
+                
+                <Button onAction="#loadUserManagement" style="-fx-background-color: transparent; -fx-text-fill: white;                                 -fx-font-size: 14px; -fx-text-alignment: left; -fx-padding: 10 15;                                -fx-cursor: hand;" text="👥 User Management" />
+                
+                <Button onAction="#loadExamManagement" style="-fx-background-color: transparent; -fx-text-fill: white;                                 -fx-font-size: 14px; -fx-text-alignment: left; -fx-padding: 10 15;                                -fx-cursor: hand;" text="📝 Exam Management" />
+                
+                <Button onAction="#loadSystemStatistics" style="-fx-background-color: transparent; -fx-text-fill: white;                                 -fx-font-size: 14px; -fx-text-alignment: left; -fx-padding: 10 15;                                -fx-cursor: hand;" text="📈 System Statistics" />
+                
+                <Button onAction="#loadActiveSessions" style="-fx-background-color: transparent; -fx-text-fill: white;                                 -fx-font-size: 14px; -fx-text-alignment: left; -fx-padding: 10 15;                                -fx-cursor: hand;" text="🖥️ Active Sessions" />
+                
+                <Button onAction="#handleSystemSettings" style="-fx-background-color: transparent; -fx-text-fill: white;                                 -fx-font-size: 14px; -fx-text-alignment: left; -fx-padding: 10 15;                                -fx-cursor: hand;" text="⚙️ System Settings" />
+                
+                <Button onAction="#handleGenerateReports" style="-fx-background-color: transparent; -fx-text-fill: white;                                 -fx-font-size: 14px; -fx-text-alignment: left; -fx-padding: 10 15;                                -fx-cursor: hand;" text="📊 Reports" />
+            </VBox>
+            
+            <Separator style="-fx-background-color: #2c3e50;" />
+            
+            <VBox spacing="5" style="-fx-padding: 10;">
+                <Label style="-fx-text-fill: #bdc3c7; -fx-font-size: 12px; -fx-font-weight: bold;" text="Quick Stats" />
+                
+                <HBox spacing="5">
+                    <Label style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;" text="Users:" />
+                    <Label fx:id="lblTotalUsers" style="-fx-text-fill: #3498db; -fx-font-size: 12px; -fx-font-weight: bold;" text="0" />
+                </HBox>
+                
+                <HBox spacing="5">
+                    <Label style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;" text="Exams:" />
+                    <Label fx:id="lblActiveExams" style="-fx-text-fill: #2ecc71; -fx-font-size: 12px; -fx-font-weight: bold;" text="0" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </left>
+    
+    <bottom>
+        <HBox alignment="CENTER" style="-fx-background-color: #ecf0f1; -fx-padding: 10;">
+            <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" text="© 2018 EC E-Learning Quiz System - Admin Console v1.0 | " />
+            <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" text="Last Updated: " />
+            <Label fx:id="lblLastUpdated" style="-fx-text-fill: #3498db; -fx-font-size: 12px; -fx-font-weight: bold;" text="" />
+        </HBox>
+    </bottom>
+</BorderPane>
